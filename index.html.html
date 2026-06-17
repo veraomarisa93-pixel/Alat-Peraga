@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif - Nukleus Kelas XI</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0d1117; color: #c9d1d9; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+        .wrapper { width: 1280px; height: 720px; background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%); border: 2px solid #3b82f6; border-radius: 12px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; overflow: hidden; position: relative; }
+        header { background-color: rgba(15, 23, 42, 0.8); padding: 15px 25px; border-bottom: 1px solid rgba(59, 130, 246, 0.3); display: flex; justify-content: space-between; align-items: center; }
+        .header-title h1 { font-size: 20px; color: #ffffff; font-weight: 600; letter-spacing: 0.5px; }
+        .header-title p { font-size: 13px; color: #3b82f6; margin-top: 2px; }
+        .header-meta { text-align: right; }
+        .header-meta .author { font-size: 14px; color: #4ade80; font-weight: bold; }
+        .header-meta .school { font-size: 12px; color: #94a3b8; }
+        .main-container { display: flex; flex: 1; height: calc(720px - 75px); }
+        .left-panel { width: 50%; border-right: 1px solid rgba(59, 130, 246, 0.3); display: flex; flex-direction: column; background-color: rgba(15, 23, 42, 0.4); }
+        .tab-menu { display: flex; background-color: rgba(30, 41, 59, 0.5); border-bottom: 1px solid rgba(59, 130, 246, 0.2); }
+        .tab-btn { flex: 1; padding: 14px; background: none; border: none; color: #94a3b8; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; }
+        .tab-btn:hover { color: #ffffff; background-color: rgba(59, 130, 246, 0.1); }
+        .tab-btn.active { color: #ffffff; background-color: rgba(59, 130, 246, 0.2); border-bottom: 3px solid #3b82f6; }
+        .tab-content { flex: 1; padding: 25px; overflow-y: auto; display: none; }
+        .tab-content.active { display: block; }
+        h2 { font-size: 18px; color: #ffffff; margin-bottom: 15px; border-left: 4px solid #3b82f6; padding-left: 10px; }
+        .list-tujuan li { margin-bottom: 12px; font-size: 14px; line-height: 1.6; color: #e2e8f0; list-style: none; position: relative; padding-left: 20px; }
+        .list-tujuan li::before { content: "➔"; position: absolute; left: 0; color: #4ade80; }
+        .materi-item { margin-bottom: 15px; background: rgba(30, 41, 59, 0.4); padding: 12px; border-radius: 6px; border-left: 3px solid #4ade80; font-size: 14px; line-height: 1.6;}
+        .materi-item strong { color: #4ade80; display: block; margin-bottom: 4px; }
+        .quiz-container { display: flex; flex-direction: column; height: 100%; }
+        .question-box { font-size: 15px; color: #ffffff; font-weight: 500; margin-bottom: 15px; line-height: 1.5; background: rgba(59, 130, 246, 0.1); padding: 12px; border-radius: 6px; }
+        .options-box { display: flex; flex-direction: column; gap: 10px; }
+        .option-label { background-color: rgba(30, 41, 59, 0.6); border: 1px solid rgba(255, 255, 255, 0.1); padding: 12px 15px; border-radius: 6px; cursor: pointer; font-size: 13px; display: flex; align-items: center; transition: all 0.2s ease; }
+        .option-label:hover { background-color: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.4); }
+        .option-label input { margin-right: 12px; accent-color: #3b82f6; transform: scale(1.2); }
+        .quiz-navigation { margin-top: auto; padding-top: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-btn { background-color: #3b82f6; color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+        .nav-btn:hover { background-color: #2563eb; }
+        .nav-btn:disabled { background-color: #475569; cursor: not-allowed; opacity: 0.5; }
+        .result-box { text-align: center; padding: 30px 10px; }
+        .score-circle { width: 100px; height: 100px; border-radius: 50%; background: rgba(74, 222, 128, 0.1); border: 3px solid #4ade80; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: bold; color: #4ade80; margin: 0 auto 20px; }
+        .right-panel { width: 50%; height: 100%; background-color: #000000; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .tab-content::-webkit-scrollbar { width: 6px; }
+        .tab-content::-webkit-scrollbar-thumb { background: rgba(59, 130, 246, 0.3); border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header>
+            <div class="header-title">
+                <h1>Media Pembelajaran Interaktif: Struktur & Fungsi Nukleus</h1>
+                <p>Mata Pelajaran: Biologi | Kelas XI SMA (Fase F)</p>
+            </div>
+            <div class="header-meta">
+                <div class="author">Vera Omarisa, M.Pd</div>
+                <div class="school">SMA Negeri 1 Muara Beliti</div>
+            </div>
+        </header>
+        <div class="main-container">
+            <div class="left-panel">
+                <div class="tab-menu">
+                    <button class="tab-btn active" onclick="openTab(event, 'tujuan')">Tujuan Pembelajaran</button>
+                    <button class="tab-btn" onclick="openTab(event, 'materi')">Uraian Materi</button>
+                    <button class="tab-btn" onclick="openTab(event, 'evaluasi')">Evaluasi Mandiri</button>
+                </div>
+                <div id="tujuan" class="tab-content active">
+                    <h2>Tujuan Pembelajaran</h2>
+                    <ul class="list-tujuan">
+                        <li>Peserta didik mampu mengidentifikasi struktur utama organel nukleus (membran inti, nukleolus, nukleoplasma, dan kromatin) melalui pengamatan model spasial 3D dengan tepat.</li>
+                        <li>Peserta didik mampu menganalisis mekanisme kerja dan fungsi utama nukleus sebagai pusat pengendali seluruh metabolisme seluler serta pembawa materi genetik herediter (DNA).</li>
+                    </ul>
+                </div>
+                <div id="materi" class="tab-content">
+                    <h2>Materi: Inti Sel (Nukleus)</h2>
+                    <div class="materi-item"><strong>1. Membran Inti (Karioteka)</strong>Lapisan ganda berpori yang membatasi komponen di dalam inti dengan sitoplasma luar. Pori tersebut mengatur keluar-masuknya makromolekul.</div>
+                    <div class="materi-item"><strong>2. Nukleoplasma (Cairan Inti)</strong>Cairan bertekstur gel di dalam inti sel yang mendukung proses replikasi dan transkripsi.</div>
+                    <div class="materi-item"><strong>3. Nukleolus (Anak Inti)</strong>Struktur padat tempat berlangsungnya sintesis RNA ribosom (rRNA).</div>
+                    <div class="materi-item"><strong>4. Benang Kromatin</strong>Untaian DNA dan protein yang akan memadat menjadi kromosom saat sel membelah.</div>
+                </div>
+                <div id="evaluasi" class="tab-content">
+                    <div class="quiz-container">
+                        <div id="quiz-workspace">
+                            <h2 id="quiz-title">Soal Evaluasi (1 dari 5)</h2>
+                            <div class="question-box" id="question-text">Loading Soal...</div>
+                            <div class="options-box" id="options-container"></div>
+                        </div>
+                        <div class="quiz-navigation">
+                            <span id="quiz-progress" style="font-size: 13px; color: #94a3b8;">Soal 1/5</span>
+                            <div>
+                                <button class="nav-btn" id="btn-prev" onclick="changeQuestion(-1)">Sebelumnya</button>
+                                <button class="nav-btn" id="btn-next" onclick="changeQuestion(1)">Selanjutnya</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="right-panel">
+                <iframe src='https://viewer.assemblrworld.com/Embed/-p9ji5VyUkLSbYFTSFpz' allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" allowFullScreen></iframe>
+            </div>
+        </div>
+    </div>
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+            document.getElementById(tabName).style.display = "block";
+            evt.currentTarget.classList.add("active");
+        }
+        const questions = [
+            { q: "Bagian dari organel nukleus yang berfungsi sebagai tempat sintesis RNA ribosom (rRNA) adalah...", options: ["Nukleoplasma", "Nukleolus", "Membran luar", "Pori nukleus", "Kromatin"], correct: 1 },
+            { q: "Fungsi utama dari pori-pori yang terdapat pada karioteka (membran inti sel) adalah...", options: ["Melindungi inti sel", "Tempat melekatnya mitokondria", "Jalur transportasi zat antara inti dan sitoplasma", "Tempat fotosintesis seluler", "Menghasilkan molekul ATP"], correct: 2 },
+            { q: "Di dalam nukleus terdapat untaian benang halus pembawa informasi genetik yang disebut...", options: ["Mikrotubulus", "Kromatin", "Sitoplasma", "Badan golgi", "Retikulum endoplasma"], correct: 1 },
+            { q: "Struktur selaput ganda yang membatasi komponen nukleus dengan organel sitoplasma luar dinamakan...", options: ["Karioteka", "Tonoplas", "Plasmalema", "Dinding sel", "Perikardium"], correct: 0 },
+            { q: "Jika sebuah sel kehilangan fungsi nukleusnya akibat kerusakan struktural, dampak utamanya adalah...", options: ["Sel membelah lebih cepat", "Aktivitas metabolisme dan sintesis protein akan berhenti", "Sel berubah menjadi prokariotik", "Dinding sel menebal", "Vakuola membesar"], correct: 1 }
+        ];
+        let currentQuestionIdx = 0; let userAnswers = new Array(questions.length).fill(null);
+        function loadQuestion() {
+            if (currentQuestionIdx >= questions.length) { showResult(); return; }
+            document.getElementById("quiz-title").innerText = `Soal Evaluasi (${currentQuestionIdx + 1} dari 5)`;
+            document.getElementById("quiz-progress").innerText = `Soal ${currentQuestionIdx + 1}/${questions.length}`;
+            document.getElementById("question-text").innerText = questions[currentQuestionIdx].q;
+            const container = document.getElementById("options-container"); container.innerHTML = "";
+            const abcd = ["A", "B", "C", "D", "E"];
+            questions[currentQuestionIdx].options.forEach((opt, idx) => {
+                const label = document.createElement("label"); label.className = "option-label";
+                const input = document.createElement("input"); input.type = "radio"; input.name = "quiz-opt"; input.value = idx;
+                if (userAnswers[currentQuestionIdx] === idx) input.checked = true;
+                input.addEventListener("change", function() { userAnswers[currentQuestionIdx] = parseInt(this.value); });
+                label.appendChild(input);
+                const textSpan = document.createElement("span"); textSpan.innerHTML = `<strong>${abcd[idx]}.</strong> ${opt}`;
+                label.appendChild(textSpan); container.appendChild(label);
+            });
+            document.getElementById("btn-prev").disabled = (currentQuestionIdx === 0);
+            document.getElementById("btn-next").innerText = (currentQuestionIdx === questions.length - 1) ? "Selesai" : "Selanjutnya";
+        }
+        function changeQuestion(dir) {
+            if (currentQuestionIdx === questions.length - 1 && dir === 1) { currentQuestionIdx = questions.length; } else { currentQuestionIdx += dir; }
+            loadQuestion();
+        }
+        function showResult() {
+            let score = 0; userAnswers.forEach((ans, idx) => { if (ans === questions[idx].correct) score++; });
+            document.getElementById("quiz-workspace").innerHTML = `<div class="result-box"><div class="score-circle">${(score / questions.length) * 100}</div><p>Kuis Selesai! Benar ${score} dari 5 soal.</p></div>`;
+            document.querySelector(".quiz-navigation").style.display = "none";
+        }
+        window.onload = function() { loadQuestion(); };
+    </script>
+</body>
+</html>
